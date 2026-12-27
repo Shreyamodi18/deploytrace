@@ -1,0 +1,8 @@
+:root { font-family: system-ui, sans-serif; color-scheme: light dark; }
+main { max-width: 640px; margin: auto; padding: 16px; }
+form { display: grid; gap: 8px; margin-bottom: 24px; }
+input, select, button { font: inherit; padding: 8px; }
+article { border-left: 6px solid #d9a300; padding-left: 12px; margin-bottom: 20px; }
+article.high { border-color: #c62828; }
+article.low { border-color: #2e7d32; }
+.error { color: #e53935; }
