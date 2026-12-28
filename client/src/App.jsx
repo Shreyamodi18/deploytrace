@@ -40,6 +40,7 @@ export default function App() {
   const submit = (path) => async (e) => {
     e.preventDefault();
     const form = e.target;
+    //if (await send(path, 'POST', Object.fromEntries(new FormData(form)))) form.reset();
     if (await send(path, 'POST', Object.fromEntries(new FormData(form)))) form.reset();
   };
 
@@ -71,6 +72,7 @@ export default function App() {
         <h2>Record deployment</h2>
         {serviceSelect}
         <input name="version" placeholder="v2.3" required maxLength={100} />
+        <input type="datetime-local" name="deployedAt" aria-label="Deployment time" required />
         <button>Record deployment</button>
       </form>
       <form onSubmit={submit('incidents')}>
