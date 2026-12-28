@@ -56,6 +56,9 @@ app.post('/api/incidents', wrap(async (req, res) => {
   res.status(201).json(await Incident.create({ service, title, severity, startedAt }));
 }));
 app.patch('/api/incidents/:id', wrap(async (req, res) => {
+      if (!['open', 'investigating', 'resolved'].includes(req.body.status)) {
+    return res.status(400).json({ error: 'Status must be open, investigating or resolved' });
+  }
   const incident = await Incident.findById(req.params.id);
   if (!incident) return res.status(404).json({ error: 'Incident not found' });
   incident.status = req.body.status;
